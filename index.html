@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3B anatomi - Fizyoterapist Hasan Acı</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0C1716;--cream:#E9E4D8;--amber:#F2A541;--mint:#7FD1B9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0C1716;color:#E9E4D8;font:16px/1.55 Inter,system-ui,sans-serif}
+.wrapx{padding:16px;background:radial-gradient(60% 70% at 50% 40%,#163029 0%,#0C1716 70%);min-height:100vh}
+h3{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:0 18px;align-items:center}
+.stage{position:relative;height:clamp(500px,52vw,640px);touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage::after{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:22px;border-radius:50%;background:radial-gradient(closest-side,#00000080,transparent);pointer-events:none}
+.mk{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--amber);box-shadow:0 0 0 6px #f2a54126;pointer-events:none;opacity:0;transition:opacity .4s}
+.mk.on{opacity:1;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #f2a54100}}
+.load{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:14px;color:#a9b3ae;text-align:center;white-space:nowrap}
+.side{display:grid;gap:14px;align-content:center}
+.regions{display:flex;flex-wrap:wrap;gap:8px}
+.regions button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #33453f;background:#12211e;color:var(--cream);cursor:pointer}
+.regions button:hover{border-color:var(--mint)}
+.regions button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1408}
+.modes{display:inline-flex;border:1.5px solid #33453f;border-radius:999px;padding:3px;justify-self:start}
+.modes[hidden]{display:none}
+.modes button{font:600 14px Inter,system-ui,sans-serif;min-height:38px;padding:6px 16px;border:0;border-radius:999px;background:none;color:#cfd6d2;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--cream);color:#0C1716}
+.info{border-left:2px solid var(--amber);padding:2px 0 2px 14px;min-height:9.5em}
+.info p{color:#cfd6d2;font-size:15px;margin-top:6px}
+.branch{position:absolute;inset:0;pointer-events:none;z-index:3}
+.branch[hidden]{display:none}
+.branch svg#blines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bbox{position:absolute;pointer-events:auto;width:min(250px,62%);max-height:calc(100% - 16px);overflow:auto;background:#0f1f1bf5;border:1px solid #2f4640;border-radius:16px;padding:12px 12px 10px;box-shadow:0 14px 34px #000a;cursor:default}
+.bbox h4{margin:0 34px 8px 0;font:700 15px/1.3 Inter,system-ui,sans-serif;color:var(--cream)}
+.bx{position:absolute;top:4px;right:4px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#a9b3ae;cursor:pointer}
+.bx:hover{color:var(--cream)}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;font:600 14px/1.25 Inter,system-ui,sans-serif;min-height:42px;padding:8px 12px;border-radius:10px;border:1.5px solid #33453f;background:#13241f;color:var(--cream);cursor:pointer}
+.opts button:hover{border-color:#5c736b}
+.opts button[aria-pressed=true]{border-color:var(--amber);background:#2b2416}
+.warn{margin-top:10px;border-radius:12px;background:#f2a5411a;border:1.5px solid var(--amber);padding:10px}
+.warn .q{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14px;color:var(--cream)}
+.warn .q svg{flex:none;margin-top:1px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts button,.acts a{font:600 13.5px Inter,system-ui,sans-serif;min-height:40px;padding:8px 12px;border-radius:999px;border:1.5px solid #4a5d56;background:none;color:var(--cream);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.acts button[aria-pressed=true]{border-color:var(--amber);background:#f2a54126}
+.acts a.wa{background:var(--amber);border-color:var(--amber);color:#1b1408}
+.res{font-size:13.5px;color:var(--cream);margin-top:8px}
+.res[hidden]{display:none}
+.fine{font-size:12.5px;color:#a9b3ae;margin-top:8px}
+.stage{cursor:pointer}
+.hint{font-size:13px;color:#8d9994}
+@media(max-width:1099px){.model{grid-template-columns:minmax(0,1fr)}.side{max-width:560px}.info{min-height:0}}
+.model{grid-template-columns:minmax(0,1fr)!important}.side{max-width:none}.info{min-height:0}
+.stage{height:min(640px,140vw)}
+.credit{font-size:12px;color:#8d9994;margin-top:10px}.credit a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrapx">
+<div class="model">
+<div class="stage" id="stage" role="img" aria-label="Döndürülebilen 3 boyutlu insan modeli, kaslar ve iskelet; seçilen bölge turuncu renkte gösterilir">
+<canvas id="cv"></canvas>
+<div class="mk" id="mk"></div>
+<div class="branch" id="branch" hidden><svg id="blines" aria-hidden="true"></svg>
+<div class="bbox" id="bbox" role="dialog" aria-labelledby="bt">
+<button type="button" class="bx" id="bx" aria-label="Kapat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<h4 id="bt">Şikâyetiniz hangisi?</h4>
+<div class="opts" id="opts"></div>
+<div class="warn" id="warn">
+<p class="q"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F2A541" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/></svg><span>Bu şikâyetle ilgili hekiminize danıştınız mı?</span></p>
+<div class="acts" id="acts"><button type="button" data-a="evet">Evet, danıştım</button><button type="button" data-a="hayir">Henüz danışmadım</button></div>
+<p class="res" id="res" hidden></p>
+<p class="fine">Bu seçenekler tanı koymaz. Fizyoterapi, hekiminizin koyduğu tanı ve hazırladığı plan doğrultusunda yapılır.</p>
+</div>
+</div></div>
+<p class="load" id="load">3B model yükleniyor…</p>
+</div>
+<div class="side">
+<div class="modes" id="modes" role="group" aria-label="Görünüm" hidden><button type="button" data-m="kas" aria-pressed="true">Kaslar</button><button type="button" data-m="iskelet" aria-pressed="false">İskelet</button></div>
+<div class="regions" id="regions" role="group" aria-label="Bölge seçin"></div>
+<div class="info" id="info" aria-live="polite"><h3 id="it"></h3><p id="ip"></p></div>
+<p class="hint">Modelde bir bölgeye dokunun ya da sürükleyerek çevirin. Seans programı, hekiminizin değerlendirmesine göre hazırlanır.</p>
+</div>
+<p class="credit">3B model: "BodyParts3D, © The Database Center for Life Science, <a href="http://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank">CC Attribution-Share Alike 2.1 Japan</a>", sadeleştirilmiş ve renklendirilmiştir.</p>
+</div>
+</div>
+<script>
+{
+const R=[
+{k:'neck',c:['Boyun düzleşmesi','Boyun ağrısı / tutulması','Ensede kambur, öne eğik baş','Kola ve ele yayılan ağrı, uyuşma','Kulunç'],n:'Boyun',g:['neck','disc_neck','m_neck'],a:[0,616,-22],y:.55,t:'Boyun tutulması, ense gerginliği ve öne eğik baş duruşu sık duyulan şikâyetler. Seanslarda duruşunuz incelenir; manuel terapi ve egzersizler hekiminizin planına göre uygulanır.'},
+{k:'shoulder',c:['Donuk omuz','Omuz ağrısı','Kolu kaldırırken zorlanma','Kırık ya da ameliyat sonrası hareket kaybı'],n:'Omuz',g:['shoulder','m_shoulder'],a:[-164,509,-28],y:.45,t:'Kolu kaldırırken zorlanma, omuzda hareket kısıtlılığı ve kola yayılan ağrı. Omuz hareket açıklığı ve çevresindeki kaslar üzerinde çalışılır.'},
+{k:'lumbar',c:['Bel ağrısı','Bel düzleşmesi','Bacağa yayılan ağrı','Uzun oturma sonrası tutulma','Skolyoz'],n:'Bel',g:['lumbar','disc_lumbar','m_lumbar'],a:[1,183,-29],y:2.6,t:'Bel ağrısı, uzun oturma sonrası tutulma ve bel düzleşmesi. Gövde ve kalça çevresi için size özel egzersiz programı hazırlanır.'},
+{k:'hip',c:['Kalça ağrısı','Kalçadan bacağa yayılan ağrı','Kireçlenme','Ameliyat sonrası dönem'],n:'Kalça',g:['hip','m_hip'],a:[-88,8,-12],y:.35,t:'Kalçadan bacağa yayılan ağrı, yürürken ve merdivende zorlanma. Kalça çevresinde kuvvet ve hareket çalışmaları yapılır.'},
+{k:'knee',c:['Diz ağrısı','Kireçlenme','Ön çapraz bağ yaralanması','Ameliyat sonrası dönem'],n:'Diz',g:['knee','m_knee'],a:[-82,-400,4],y:.3,t:'Diz ağrısı, kireçlenme ve ön çapraz bağ yaralanması sonrası dönem. Diz çevresi kuvvet, denge ve yürüme çalışmaları yapılır.'}
+];
+const regions=document.getElementById('regions');
+regions.innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${r.n}</button>`).join('');
+const showInfo=i=>{document.getElementById('it').textContent=R[i].n;document.getElementById('ip').textContent=R[i].t;regions.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+showInfo(0);
+window.REG={R,showInfo};
+regions.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!window.REG.has3d)showInfo(+b.dataset.i)});
+setTimeout(()=>{const l=document.getElementById('load');if(l&&!window.REG.has3d)l.textContent='3B model şu an gösterilemiyor.'},20000);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const {R,showInfo}=window.REG;
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cv=$('cv'),mk=$('mk'),load=$('load'),regions=$('regions'),modes=$('modes');
+const branch=$('branch'),bbox=$('bbox'),blines=$('blines'),opts=$('opts'),acts=$('acts'),res=$('res');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='https://wa.me/905327043796?text=';
+let cur=-1,manualUntil=0,mode='kas',open=false,pick=-1;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){load.textContent='Bu tarayıcı 3B modeli gösteremiyor.';}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,1,10,10000);
+scene.add(new THREE.HemisphereLight(0xfff4e2,0x0c1716,1.5));
+const key=new THREE.DirectionalLight(0xfff1dc,2.6);key.position.set(900,1400,1600);scene.add(key);
+const rim=new THREE.DirectionalLight(0x7fd1b9,1.8);rim.position.set(-1400,600,-1200);scene.add(rim);
+const pivot=new THREE.Group();scene.add(pivot);
+const AMBER=new THREE.Color(0xf2a541);
+const mats={},muscleMeshes=[],pickable=[];
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+const half=Math.max(860,(350/cam.aspect));const d=half/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.04;cam.position.set(0,40,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);
+const apply=()=>{for(const k in mats){const u=mats[k].userData,on=cur>=0&&R[cur].g.includes(k);u.t=on?1:0;
+if(k.startsWith('m_'))u.ot=(on||cur<0)?1:.32}};
+const select=(i,manual)=>{cur=i;showInfo(i);if(manual)manualUntil=performance.now()+12000;apply()};
+// branch box
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const resetWarn=()=>{acts.innerHTML='<button type="button" data-a="evet">Evet, danıştım</button><button type="button" data-a="hayir">Henüz danışmadım</button>';res.hidden=true;res.textContent=''};
+const openBranch=i=>{select(i,true);open=true;pick=-1;manualUntil=Infinity;
+$('bt').textContent=R[i].n+': şikâyetiniz hangisi?';
+opts.innerHTML=R[i].c.map((c,j)=>`<button type="button" data-j="${j}" aria-pressed="false">${esc(c)}</button>`).join('');
+resetWarn();branch.hidden=false;bbox.scrollTop=0};
+const closeBranch=()=>{open=false;branch.hidden=true;blines.innerHTML='';manualUntil=performance.now()+8000};
+$('bx').addEventListener('click',closeBranch);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closeBranch()});
+opts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.j;
+opts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));resetWarn()});
+acts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+acts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const r=R[cur],what=pick>=0?r.c[pick]:r.n+' bölgesindeki şikâyetim';
+if(b.dataset.a==='evet'){
+res.textContent='Hekiminizin raporu ya da yazısıyla randevu alabilirsiniz.';res.hidden=false;
+const old=acts.querySelector('a.wa');if(old)old.remove();
+const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.textContent='WhatsApp\'tan randevu';
+a.href=WA+encodeURIComponent(`Merhaba, ${what.toLocaleLowerCase('tr')} için hekimimin planıyla fizyoterapi randevusu almak istiyorum.`);acts.appendChild(a);
+}else{
+const old=acts.querySelector('a.wa');if(old)old.remove();
+res.textContent='Önce hekiminize danışmanızı öneririz. Tanı ve tedavi planı hekiminiz tarafından belirlenir; fizyoterapi bu plana göre yapılır.';res.hidden=false;
+}});
+regions.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openBranch(+b.dataset.i)});
+const setMode=m=>{mode=m;modes.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));for(const o of muscleMeshes)o.visible=m==='kas'};
+modes.addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.m);if(!open)manualUntil=performance.now()+12000}});
+// drag to turn, tap to pick
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const regionOf=(name,pt)=>{const byName=R.findIndex(r=>r.g.includes(name));if(byName>=0)return byName;
+let best=-1,bd=1e9;R.forEach((r,i)=>{const dx=Math.abs(pt.x)-Math.abs(r.a[0]),dy=pt.y-r.a[1],dz=pt.z-r.a[2],d=Math.hypot(dx,dy,dz);if(d<bd){bd=d;best=i}});
+return bd<240?best:-1};
+const tap=(x,y)=>{const rc=stage.getBoundingClientRect();ndc.set((x-rc.left)/rc.width*2-1,-((y-rc.top)/rc.height)*2+1);ray.setFromCamera(ndc,cam);
+const hit=ray.intersectObjects(pickable,false).find(h=>h.object.visible);
+if(!hit){if(open)closeBranch();return}
+const pt=pivot.worldToLocal(hit.point.clone()),nm=hit.object.userData.nm,i=regionOf(nm,pt);
+if(i>=0)openBranch(i);else if(open)closeBranch()};
+let yaw=0,drag=null,userYaw=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.bbox'))return;drag={x:e.clientX,y:e.clientY,y0:userYaw,moved:false};if(!open)manualUntil=performance.now()+12000});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6||Math.abs(e.clientY-drag.y)>6)drag.moved=true;if(drag.moved)userYaw=drag.y0+dx*.008});
+addEventListener('pointerup',e=>{if(drag&&!drag.moved)tap(e.clientX,e.clientY);drag=null});
+addEventListener('pointercancel',()=>drag=null);
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+const onProg=x=>{load.textContent=`3B model yükleniyor… ${Math.round(x.loaded/1024)} KB`};
+const onLoad=g=>{
+g.scene.traverse(o=>{if(o.isMesh){o.geometry.computeVertexNormals();
+const nm=(o.name||o.parent?.name||'').replace(/_\d+$/,'');
+let m;
+if(nm==='m_tendon')m=new THREE.MeshStandardMaterial({color:0xd8c2ae,roughness:.45});
+else if(nm.startsWith('m_'))m=new THREE.MeshStandardMaterial({color:0xa5403a,roughness:.42});
+else if(nm.startsWith('disc'))m=new THREE.MeshStandardMaterial({color:0x7fd1b9,roughness:.5});
+else if(nm==='cartilage')m=new THREE.MeshStandardMaterial({color:0xcfd6cf,roughness:.7,transparent:true,opacity:.55});
+else m=new THREE.MeshStandardMaterial({color:0xe9e4d8,roughness:.62});
+m.emissive=new THREE.Color(0xf2a541);m.emissiveIntensity=0;
+m.userData={t:0,v:0,o:1,ot:1,base:m.color.clone()};mats[nm]=m;o.material=m;o.userData.nm=nm;pickable.push(o);
+if(nm.startsWith('m_')){muscleMeshes.push(o);o.renderOrder=1}}});
+const box=new THREE.Box3().setFromObject(g.scene),c=box.getCenter(new THREE.Vector3());
+g.scene.position.sub(c);
+const holder=new THREE.Group();holder.rotation.x=-Math.PI/2;holder.add(g.scene);
+holder.updateMatrixWorld(true);
+const b2=new THREE.Box3().setFromObject(holder),c2=b2.getCenter(new THREE.Vector3());holder.position.sub(c2);
+pivot.add(holder);window.REG.has3d=true;load.remove();modes.hidden=false;fit();setMode(mode);select(0,false);
+};
+const get=async url=>{const r=await fetch(url);if(!r.ok)throw new Error(r.status);const rd=r.body.getReader(),parts=[];let n=0;
+for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onProg({loaded:n})}
+const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());const b=atob(JSON.parse(txt).glb),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+return new Promise((ok,no)=>loader.parse(u.buffer,'',g=>{onLoad(g);ok()},no))};
+get('anatomi.json').catch(()=>{load.textContent='3B model yüklenemedi.'});
+const layoutBranch=(mx,my)=>{const W=stage.clientWidth,H=stage.clientHeight,bw=bbox.offsetWidth,bh=bbox.offsetHeight;
+const right=mx<W/2,gap=Math.min(46,W*.08);
+let left=right?mx+gap:mx-gap-bw;left=Math.max(8,Math.min(W-bw-8,left));
+const top=Math.max(8,Math.min(H-bh-8,my-bh*.42));
+bbox.style.left=left+'px';bbox.style.top=top+'px';
+const sr=stage.getBoundingClientRect(),ex=right?left:left+bw;
+blines.innerHTML=[...opts.children].map(o=>{const r=o.getBoundingClientRect(),oy=r.top-sr.top+r.height/2;
+if(oy<top+6||oy>top+bh-6)return'';const cx=(mx+ex)/2;
+return `<path d="M${mx} ${my}C${cx} ${my} ${cx} ${oy} ${ex} ${oy}" fill="none" stroke="#F2A541" stroke-width="1.6" stroke-opacity=".75"/><circle cx="${ex}" cy="${oy}" r="3" fill="#F2A541"/>`}).join('')};
+const v=new THREE.Vector3();let last=performance.now(),cycleAt=last+5600;
+const tick=now=>{
+const dt=Math.min(.05,(now-last)/1000);last=now;const k1=reduce?1:Math.min(1,dt*4);
+if(!open&&cur>=0&&!reduce&&now>manualUntil&&now>cycleAt){select((cur+1)%R.length,false);cycleAt=now+5600}
+if(now<=manualUntil)cycleAt=Math.max(cycleAt,Math.min(manualUntil,now+1e7));
+const target=(cur>=0?R[cur].y:0)+(reduce||open?0:Math.sin(now/2600)*.12)+userYaw;
+yaw+=(target-yaw)*(reduce?1:Math.min(1,dt*2.2));pivot.rotation.y=yaw;
+for(const k in mats){const m=mats[k],u=m.userData;
+u.v+=(u.t-u.v)*k1;u.o+=(u.ot-u.o)*k1;
+if(k!=='cartilage'){m.color.copy(u.base).lerp(AMBER,u.v*.8);m.emissiveIntensity=u.v*.35}
+if(k.startsWith('m_')){const tr=u.o<.99;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=u.o}}
+if(cur>=0&&pivot.children.length){const a=R[cur].a;v.set(a[0],a[1],a[2]);pivot.localToWorld(v);v.project(cam);
+const behind=v.z>1,mx=(v.x+1)/2*stage.clientWidth,my=(1-v.y)/2*stage.clientHeight;
+mk.style.transform=`translate(${mx}px,${my}px)`;mk.classList.toggle('on',!behind);
+if(open)layoutBranch(mx,my)}
+renderer.render(scene,cam);requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
