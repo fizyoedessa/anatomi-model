@@ -36,19 +36,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .branch{position:absolute;inset:0;pointer-events:none;z-index:3}
 .branch[hidden]{display:none}
 .branch svg#blines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bbox{position:absolute;pointer-events:auto;width:min(250px,62%);max-height:calc(100% - 16px);overflow:auto;background:#0f1f1bf5;border:1px solid #2f4640;border-radius:16px;padding:12px 12px 10px;box-shadow:0 14px 34px #000a;cursor:default}
+.bbox{position:absolute;pointer-events:auto;width:min(270px,64%);max-height:calc(100% - 16px);overflow:auto;background:#0f1f1bf5;border:1px solid #2f4640;border-radius:16px;padding:12px 12px 10px;box-shadow:0 14px 34px #000a;cursor:default}
 .bbox h4{margin:0 34px 8px 0;font:700 15px/1.3 Inter,system-ui,sans-serif;color:var(--cream)}
 .bx{position:absolute;top:4px;right:4px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#a9b3ae;cursor:pointer}
 .bx:hover{color:var(--cream)}
 .opts{display:grid;gap:6px}
-.opts button{text-align:left;font:600 14px/1.25 Inter,system-ui,sans-serif;min-height:42px;padding:8px 12px;border-radius:10px;border:1.5px solid #33453f;background:#13241f;color:var(--cream);cursor:pointer}
+.opts button{text-align:left;font:600 14px/1.25 Inter,system-ui,sans-serif;min-height:40px;padding:7px 12px;border-radius:10px;border:1.5px solid #33453f;background:#13241f;color:var(--cream);cursor:pointer}
 .opts button:hover{border-color:#5c736b}
 .opts button[aria-pressed=true]{border-color:var(--amber);background:#2b2416}
 .warn{margin-top:10px;border-radius:12px;background:#f2a5411a;border:1.5px solid var(--amber);padding:10px}
 .warn .q{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14px;color:var(--cream)}
 .warn .q svg{flex:none;margin-top:1px}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.acts button,.acts a{font:600 13.5px Inter,system-ui,sans-serif;min-height:40px;padding:8px 12px;border-radius:999px;border:1.5px solid #4a5d56;background:none;color:var(--cream);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts>*{flex:1 1 auto;justify-content:center}
+.acts button,.acts a{font:600 13px Inter,system-ui,sans-serif;min-height:40px;padding:6px 10px;border-radius:999px;border:1.5px solid #4a5d56;background:none;color:var(--cream);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .acts button[aria-pressed=true]{border-color:var(--amber);background:#f2a54126}
 .acts a.wa{background:var(--amber);border-color:var(--amber);color:#1b1408}
 .res{font-size:13.5px;color:var(--cream);margin-top:8px}
@@ -156,7 +156,7 @@ acts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 acts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const r=R[cur],what=pick>=0?r.c[pick]:r.n+' bölgesindeki şikâyetim';
 if(b.dataset.a==='evet'){
-res.textContent='Hekiminizin raporu ya da yazısıyla randevu alabilirsiniz.';res.hidden=false;
+res.textContent='Randevuya hekim raporunuzu ya da yazınızı getirin.';res.hidden=false;
 const old=acts.querySelector('a.wa');if(old)old.remove();
 const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.textContent='WhatsApp\'tan randevu';
 a.href=WA+encodeURIComponent(`Merhaba, ${what.toLocaleLowerCase('tr')} için hekimimin planıyla fizyoterapi randevusu almak istiyorum.`);acts.appendChild(a);
@@ -209,7 +209,7 @@ const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());const b=
 return new Promise((ok,no)=>loader.parse(u.buffer,'',g=>{onLoad(g);ok()},no))};
 get('anatomi.json').catch(()=>{load.textContent='3B model yüklenemedi.'});
 const layoutBranch=(mx,my)=>{const W=stage.clientWidth,H=stage.clientHeight,bw=bbox.offsetWidth,bh=bbox.offsetHeight;
-const right=mx<W/2,gap=Math.min(46,W*.08);
+const right=mx<W/2,gap=Math.max(36,Math.min(170,W*.16));
 let left=right?mx+gap:mx-gap-bw;left=Math.max(8,Math.min(W-bw-8,left));
 const top=Math.max(8,Math.min(H-bh-8,my-bh*.42));
 bbox.style.left=left+'px';bbox.style.top=top+'px';
